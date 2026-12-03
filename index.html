@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daun Coffee - Pesan & Pickup (Demo Tugas)</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--coklat:#2b2b28;--aksen:#5f7058;--krem:#fcfbf9;--garis:#ecebe6}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Poppins,system-ui,sans-serif;background:var(--krem);color:var(--coklat);font-size:15px}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;margin:0 0 10px}
+nav{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:12px max(16px,calc((100% - 1100px)/2));background:rgba(255,255,255,.95);border-bottom:1px solid var(--garis)}
+.logo{font:700 22px "Playfair Display",Georgia,serif}
+main{max-width:1132px;margin:auto;padding:16px}
+.hero{background:radial-gradient(circle at 85% 20%,#e9a15f,transparent 45%),linear-gradient(135deg,#3b2418,#7a4a2e);color:#fff;border-radius:24px;padding:clamp(28px,7vw,72px);margin-bottom:28px}
+.hero h1{font-size:clamp(30px,6vw,54px);line-height:1.15}
+.hero a{display:inline-block;background:#fff;color:var(--coklat);padding:11px 22px;border-radius:99px;text-decoration:none;font-weight:600}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px;margin-bottom:26px}
+.card{background:#fff;border:1px solid var(--garis);border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 6px 20px rgba(59,36,24,.06)}
+.item{margin:0;display:flex;flex-direction:column;gap:6px;transition:transform .2s}
+.item:hover{transform:translateY(-4px)}
+.foto{font-size:52px;text-align:center;padding:20px 0;border-radius:12px;background:linear-gradient(135deg,#f6e7d5,#ecd0b0)}
+.item b{color:var(--aksen)}.item button{margin-top:auto}
+aside{position:sticky;top:76px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 0}
+button{background:var(--aksen);color:#fff;border:0;border-radius:99px;padding:9px 16px;cursor:pointer;font:500 14px Poppins,system-ui,sans-serif}
+button.alt{background:#f0f1ec;color:var(--coklat)}
+form button{width:100%}
+input{width:100%;padding:11px;margin:4px 0 12px;border:1px solid var(--garis);border-radius:10px;font:inherit}
+#bayar,#sukses,#admin{max-width:520px;margin:auto}
+.qr{width:190px;height:190px;margin:10px auto;border:3px dashed var(--coklat);border-radius:14px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:600}
+.bar{display:none}
+footer{text-align:center;background:var(--coklat);color:#f0f1ec;padding:26px 16px;margin-top:30px}
+.hide{display:none!important}
+@media(max-width:800px){.layout{grid-template-columns:1fr}aside{position:static}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.bar:not(:empty){display:block;position:fixed;left:16px;right:16px;bottom:12px;z-index:6;background:var(--coklat);color:#fff;text-align:center;padding:13px;border-radius:99px;text-decoration:none}
+footer{padding-bottom:84px}}
+.hero{min-height:420px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;background:linear-gradient(90deg,rgba(0,0,0,.65),rgba(0,0,0,.15)),url("https://commons.wikimedia.org/wiki/Special:FilePath/2019%2002%20Awesome%20Coffee%20Shop%20in%20Korat.jpg?width=1600") center/cover,#5f7058}
+.foto{position:relative;aspect-ratio:4/3;padding:0;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#f0f1ec}
+.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card{box-shadow:0 4px 24px rgba(0,0,0,.04)}.item{padding:10px}
+footer a{color:inherit}
+@media(max-width:800px){.hero{min-height:320px}}
+.split{display:grid;grid-template-columns:1fr 1.1fr;gap:32px;align-items:center;margin:12px 0 32px}
+.split h1{font-size:clamp(32px,5vw,56px);line-height:1.15}
+.cta{display:inline-block;background:var(--aksen);color:#fff;padding:12px 24px;border-radius:99px;text-decoration:none}
+.gambar{aspect-ratio:4/3;border-radius:200px 200px 20px 20px;overflow:hidden;background:#dfe4da}
+.gambar img{width:100%;height:100%;object-fit:cover}
+.chips{display:flex;gap:8px;justify-content:center;margin-bottom:22px}
+.chips button{background:#f0f1ec;color:var(--coklat)}.chips button.aktif{background:var(--aksen);color:#fff}
+.kat h2{text-align:center}
+.grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+aside,aside:is(*){position:fixed;top:0;right:0;bottom:0;width:min(380px,100%);overflow-y:auto;background:var(--krem);padding:16px;z-index:20;transform:translateX(100%);visibility:hidden;transition:.25s}
+#tirai{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:15;display:none}
+body.buka aside{transform:none;visibility:visible}body.buka #tirai{display:block}
+.bar:empty{display:none}
+@media(max-width:800px){aside{position:fixed}.split{grid-template-columns:1fr;text-align:center}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.bar{border-radius:99px}nav{padding:10px}.logo{font-size:17px}nav button{padding:8px 11px}}
+</style>
+</head>
+<body>
+<nav>
+  <span class="logo">☕ Daun Coffee</span>
+  <span><button class="alt" onclick="tampil('menu')">Menu</button> <button class="alt" onclick="tampil('admin')">Admin</button> <button onclick="tampil('menu');laci(true)">🛒 <span id="jumlah">0</span></button></span>
+</nav>
+<main>
+  <section id="menu">
+    <div class="split">
+      <div><h1>Ngopi santai,<br>tanpa antre.</h1><p>Pesan dari HP, bayar, lalu ambil di kasir.</p><a class="cta" href="#daftar">Lihat Menu</a></div>
+      <div class="gambar"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/2019%2002%20Awesome%20Coffee%20Shop%20in%20Korat.jpg?width=1600" alt="Suasana coffee shop" onerror="this.remove()"></div>
+    </div>
+    <div class="chips"><button onclick="saring('',this)" class="aktif">Semua</button><button onclick="saring('Minuman',this)">Minuman</button><button onclick="saring('Makanan',this)">Makanan</button></div>
+    <div id="daftar"></div>
+    <div id="tirai" onclick="laci(false)"></div>
+      <aside id="pesananku">
+        <button class="alt" onclick="laci(false)">✕ Tutup</button>
+        <div class="card"><h3>Keranjang</h3><div id="keranjang"></div></div>
+        <form class="card" onsubmit="checkout(event)">
+          <h3>Data Pickup</h3>
+          <label>Nama<input id="nama" required></label>
+          <label>Jam ambil<input id="jam" type="time" required></label>
+          <button>Checkout</button>
+        </form>
+      </aside>
+    <button class="bar" id="bar" onclick="laci(true)"></button>
+  </section>
+  <section id="bayar" class="hide"></section>
+  <section id="sukses" class="hide"></section>
+  <section id="admin" class="hide"></section>
+</main>
+<footer><b>Daun Coffee</b><br>Buka setiap hari 08.00–22.00<br><small>Website demo untuk tugas. Cafe fiktif.<br>Foto dari Wikimedia Commons (kredit &amp; lisensi): <a href="https://commons.wikimedia.org/wiki/File:2019_02_Awesome_Coffee_Shop_in_Korat.jpg">Suasana</a> · <a href="https://commons.wikimedia.org/wiki/File:Ice_coffee_image.jpg">Es Kopi Susu</a> · <a href="https://commons.wikimedia.org/wiki/File:A_small_cup_of_coffee.JPG">Americano</a> · <a href="https://commons.wikimedia.org/wiki/File:Matcha_tea_latte_with_rosetta_latte_art.jpg">Matcha Latte</a> · <a href="https://commons.wikimedia.org/wiki/File:Latte_macchiato_with_coffee_beans.jpg">Latte Macchiato</a> · <a href="https://commons.wikimedia.org/wiki/File:Chocolate_Cold_Coffee.jpg">Es Mocha</a> · <a href="https://commons.wikimedia.org/wiki/File:Cafe_croissant.jpg">Croissant</a> · <a href="https://commons.wikimedia.org/wiki/File:Fresh_french_fries.jpg">Kentang Goreng</a> · <a href="https://commons.wikimedia.org/wiki/File:Cheesecake.jpg">Cheesecake</a></small></footer>
+<script>
+const MENU = [["Es Kopi Susu",18000,"🧋","Minuman","https://commons.wikimedia.org/wiki/Special:FilePath/Ice%20coffee%20image.jpg?width=500"],["Americano",15000,"☕","Minuman","https://commons.wikimedia.org/wiki/Special:FilePath/A%20small%20cup%20of%20coffee.JPG?width=500"],["Matcha Latte",22000,"🍵","Minuman","https://commons.wikimedia.org/wiki/Special:FilePath/Matcha%20tea%20latte%20with%20rosetta%20latte%20art.jpg?width=500"],["Latte Macchiato",23000,"☕","Minuman","https://commons.wikimedia.org/wiki/Special:FilePath/Latte%20macchiato%20with%20coffee%20beans.jpg?width=500"],["Es Mocha",22000,"🥤","Minuman","https://commons.wikimedia.org/wiki/Special:FilePath/Chocolate%20Cold%20Coffee.jpg?width=500"],["Croissant",20000,"🥐","Makanan","https://commons.wikimedia.org/wiki/Special:FilePath/Cafe%20croissant.jpg?width=500"],["Kentang Goreng",17000,"🍟","Makanan","https://commons.wikimedia.org/wiki/Special:FilePath/Fresh%20french%20fries.jpg?width=500"],["Cheesecake",25000,"🍰","Makanan","https://commons.wikimedia.org/wiki/Special:FilePath/Cheesecake.jpg?width=500"]];
+const STATUS = ["Menunggu konfirmasi pembayaran","Diproses","Siap diambil","Selesai"];
+let cart = {}, draft = null, memori = [];
+const $ = id => document.getElementById(id);
+const rp = n => "Rp" + n.toLocaleString("id-ID");
+const aman = s => s.replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+
+function ambil(){ try { return JSON.parse(localStorage.getItem("pesanan")) || memori; } catch(e){ return memori; } }
+function simpan(d){ memori = d; try { localStorage.setItem("pesanan", JSON.stringify(d)); } catch(e){} }
+
+function laci(buka){ document.body.classList.toggle("buka", buka); }
+function saring(k,tombol){
+  document.querySelectorAll(".chips button").forEach(b => b.classList.toggle("aktif", b === tombol));
+  document.querySelectorAll("#daftar .kat").forEach(el => el.classList.toggle("hide", k !== "" && el.dataset.k !== k));
+}
+function tampil(id){
+  laci(false);
+  ["menu","bayar","sukses","admin"].forEach(s => $(s).classList.toggle("hide", s !== id));
+  scrollTo(0,0);
+  if(id === "admin") renderAdmin();
+}
+function ubah(i,n){
+  cart[i] = (cart[i] || 0) + n;
+  if(cart[i] <= 0) delete cart[i];
+  renderCart();
+}
+const total = () => Object.keys(cart).reduce((t,i) => t + MENU[i][1] * cart[i], 0);
+
+function renderCart(){
+  const baris = Object.keys(cart).map(i =>
+    `<div class="row"><span>${MENU[i][0]} x ${cart[i]}</span><span><button class="alt" onclick="ubah(${i},-1)">−</button> <button class="alt" onclick="ubah(${i},1)">+</button></span></div>`).join("");
+  const jml = Object.values(cart).reduce((a,b) => a + b, 0);
+  $("jumlah").textContent = jml;
+  $("bar").textContent = jml ? `Lihat keranjang (${jml}) · ${rp(total())}` : "";
+  $("keranjang").innerHTML = baris ? baris + `<b>Total: ${rp(total())}</b>` : "Belum ada pesanan.";
+}
+function checkout(e){
+  e.preventDefault();
+  if(!total()) return alert("Pilih menu dulu ya");
+  draft = {
+    kode: "DC-" + Date.now().toString().slice(-5),
+    nama: $("nama").value, jam: $("jam").value, total: total(),
+    item: Object.keys(cart).map(i => `${MENU[i][0]} x ${cart[i]}`).join(", ")
+  };
+  $("bayar").innerHTML = `<div class="card">${ringkasan(draft)}
+    <h3>Pembayaran</h3>
+    <div class="qr">QRIS CONTOH<br>(bukan asli)</div>
+    <p>Atau transfer ke:<br><b>Bank Contoh 0000-0000-0000</b><br>a.n. Daun Coffee (fiktif)</p>
+    <button onclick="sudahBayar()">Sudah Bayar</button>
+    <button class="alt" onclick="tampil('menu')">Kembali</button></div>`;
+  tampil("bayar");
+}
+function ringkasan(o){
+  return `<h3>Order ${o.kode}</h3><p>Nama: ${aman(o.nama)}<br>Pickup: ${aman(o.jam)}<br>${o.item}<br><b>Total: ${rp(o.total)}</b></p>`;
+}
+function sudahBayar(){
+  if(!draft) return;
+  draft.status = 0;
+  simpan([...ambil(), draft]);
+  $("sukses").innerHTML = `<div class="card">${ringkasan(draft)}<p>Status: <b>${STATUS[0]}</b></p><button onclick="tampil('menu')">Pesan lagi</button></div>`;
+  tampil("sukses");
+  draft = null; cart = {}; renderCart();
+  $("nama").value = $("jam").value = "";
+}
+function renderAdmin(){
+  const data = ambil();
+  $("admin").innerHTML = `<h3>Pesanan masuk (${data.filter(o => o.status < 3).length} aktif)</h3>` +
+    (data.map((o,i) => `<div class="card">${ringkasan(o)}<p>Status: <b>${STATUS[o.status]}</b></p>
+      ${o.status < 3 ? `<button onclick="lanjut(${i})">Ubah ke: ${STATUS[o.status+1]}</button>` : ""}</div>`).reverse().join("") || "Belum ada pesanan.");
+}
+function lanjut(i){
+  const d = ambil(); d[i].status++; simpan(d); renderAdmin();
+}
+$("daftar").innerHTML = ["Minuman","Makanan"].map(k => `<div class="kat" data-k="${k}"><h2>${k}</h2><div class="grid">` + MENU.map((m,i) => m[3] !== k ? "" :
+  `<div class="card item"><div class="foto">${m[2]}<img src="${m[4]}" alt="${m[0]}" loading="lazy" onerror="this.remove()"></div><span>${m[0]}</span><b>${rp(m[1])}</b><button onclick="ubah(${i},1)">+ Tambah</button></div>`).join("") + "</div></div>").join("");
+renderCart();
+window.addEventListener("storage", () => { if(!$("admin").classList.contains("hide")) renderAdmin(); });
+</script>
+</body>
+</html>
